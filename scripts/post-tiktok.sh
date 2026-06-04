@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Post a video to TikTok (@anicca_cemetery) via camofox browser — REAL manual upload (human-treated → views).
+# Post a video to TikTok via camofox browser — REAL manual upload (human-treated → views).
 # Usage: post-tiktok.sh <video.mp4> <caption.txt>
 # Assumes camofox is logged into TikTok (session persists on disk). Login once via tiktok.com/login
 #   (your TikTok account / $TIKTOK_PASSWORD; TikTok 2FA via your gmail).
