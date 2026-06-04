@@ -20,7 +20,7 @@ TAB=$(camo_open "https://www.tiktok.com/tiktokstudio/upload"); echo "TAB=$TAB"; 
 
 # logged-in guard
 if camo_text "$TAB" | grep -qiE "Log in to TikTok|Use phone / email"; then
-  echo "NOT_LOGGED_IN — log into TikTok in camofox first (anicca_cemetery). Aborting."; exit 2
+  echo "NOT_LOGGED_IN — log into TikTok in camofox first. Aborting."; exit 2
 fi
 
 SEL='[contenteditable=true][role=combobox]'

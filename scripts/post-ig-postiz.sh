@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Post a video to Instagram @monk.anicca via Postiz (interim path while browser-manual IG is reCAPTCHA-blocked).
+# Post a video to Instagram via Postiz (interim path while browser-manual IG is reCAPTCHA-blocked).
 # Usage: post-ig-postiz.sh <video.mp4> <caption.txt>
 # Needs POSTIZ_API_KEY + POSTIZ_IG_INTEGRATION_ID in .env. Posts to your configured Instagram integration.
 set -euo pipefail
