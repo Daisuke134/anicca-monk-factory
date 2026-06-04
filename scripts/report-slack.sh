@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Post a message to Slack #metrics (C091G3PKHL2). MANDATORY at the end of every factory run —
+# Post a message to Slack channel ($SLACK_METRICS_CHANNEL). MANDATORY at the end of every factory run —
 # this is how Dais knows the work actually happened. Usage: report-slack.sh "<message>"
 set -uo pipefail
 SKILL_DIR="${MONK_SKILL_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"

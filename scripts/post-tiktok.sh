@@ -2,7 +2,7 @@
 # Post a video to TikTok (@anicca_cemetery) via camofox browser — REAL manual upload (human-treated → views).
 # Usage: post-tiktok.sh <video.mp4> <caption.txt>
 # Assumes camofox is logged into TikTok (session persists on disk). Login once via tiktok.com/login
-#   (anicca_cemetery / MONK_TIKTOK_EN_PASSWORD; TikTok 2FA goes to Gmail → read with gog if prompted).
+#   (your TikTok account / $TIKTOK_PASSWORD; TikTok 2FA via your gmail).
 #
 # 🔴 HARD-WON caption mechanic (do NOT change without re-verifying on the live page):
 #   TikTok's description is a Draft.js contenteditable. Setting it reliably =

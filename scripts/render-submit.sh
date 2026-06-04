@@ -5,7 +5,7 @@
 set -uo pipefail
 source "$(dirname "$0")/lib/camo.sh"
 SCRIPT="$1"
-AVATAR_MP4="/Users/anicca/Downloads/avatar.mp4"
+AVATAR_MP4="${MONK_AVATAR_MP4:-$HOME/Downloads/avatar.mp4}"
 camo_up
 TAB=$(camo_open "https://app.heygen.com/video-agent"); sleep 9
 
