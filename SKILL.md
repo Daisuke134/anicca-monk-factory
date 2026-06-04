@@ -1,7 +1,7 @@
 ---
-name: anicca-monk-factory
+name: ai-monk-factory
 description: "Yang-Mun-style AI monk video factory. Locked face + locked voice + 30-script bank → HeyGen render → caption burn → TikTok + IG post. Faithful clone of @yangmun2 / @shalevhvs methodology."
-homepage: https://github.com/Daisuke134/anicca-monk-factory
+homepage: https://github.com/Daisuke134/ai-monk-factory
 metadata:
   tags: tiktok, ai-avatar, heygen, elevenlabs, monk, postiz, automation, yangmun
   requires:
@@ -9,7 +9,7 @@ metadata:
     env: [HEYGEN_EMAIL, HEYGEN_PASSWORD, ELEVENLABS_API_KEY, POSTIZ_API_KEY, GOOGLE_LOGIN_EMAIL]
 ---
 
-# anicca-monk-factory
+# ai-monk-factory
 
 Make 1 talking-head monk video per cron run. Same face, same voice, different script every day (or 30 at once per month).
 

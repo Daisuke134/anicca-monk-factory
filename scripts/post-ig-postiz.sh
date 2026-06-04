@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 # Post a video to Instagram @monk.anicca via Postiz (interim path while browser-manual IG is reCAPTCHA-blocked).
 # Usage: post-ig-postiz.sh <video.mp4> <caption.txt>
-# Needs POSTIZ_API_KEY in ~/.openclaw/.env. Posts to the "monk" instagram-standalone integration.
+# Needs POSTIZ_API_KEY + POSTIZ_IG_INTEGRATION_ID in .env. Posts to your configured Instagram integration.
 set -euo pipefail
 V="$1"; CAPFILE="$2"
 [ -f "$V" ] || { echo "FATAL: video not found: $V"; exit 1; }
 [ -f "$CAPFILE" ] || { echo "FATAL: caption not found: $CAPFILE"; exit 1; }
-set -a; source ~/.openclaw/.env 2>/dev/null; set +a
+SKILL_DIR="${MONK_SKILL_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
+[ -f "$SKILL_DIR/.env" ] && set -a && source "$SKILL_DIR/.env" && set +a || true
 : "${POSTIZ_API_KEY:?POSTIZ_API_KEY missing}"
-INTID="cmoopzaak04yop70y1yx1bwr1"   # Postiz integration "monk" = @monk.anicca (instagram-standalone)
+: "${POSTIZ_IG_INTEGRATION_ID:?POSTIZ_IG_INTEGRATION_ID missing (set in .env)}"
+INTID="$POSTIZ_IG_INTEGRATION_ID"   # Postiz integration ID for Instagram
 CAP="$(cat "$CAPFILE")"
 
 echo "[1/3] upload media to Postiz"

@@ -13,13 +13,13 @@
 #
 # Idempotent: if {ID}_captioned.mp4 already posted (used.txt has ID) → exit 0.
 set -uo pipefail
-SKILL="$HOME/.openclaw/skills/anicca-monk-factory-v3"; S="$SKILL/scripts"
-OUT="$HOME/anicca-monk-factory/renders_v3"; mkdir -p "$OUT"
-USED="$HOME/anicca-monk-factory/state/used.txt"
-export GOG_KEYRING_PASSWORD="${GOG_KEYRING_PASSWORD:-shizen1234}"
+SKILL="${MONK_SKILL_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"; S="$SKILL/scripts"
+OUT="${MONK_OUT_DIR:-$HOME/.local/share/ai-monk-factory/renders}"; mkdir -p "$OUT"
+USED="${MONK_STATE_DIR:-$HOME/.local/share/ai-monk-factory/state}/used.txt"
+export GOG_KEYRING_PASSWORD="${GOG_KEYRING_PASSWORD:-}"
 
 # 1. Pick log: arg or latest 2026* log
-LOG="${1:-$(ls -t $HOME/.openclaw/state/run-logs/monk-factory-en/2026* 2>/dev/null | head -1)}"
+LOG="${1:-$(ls -t "${MONK_STATE_DIR:-$HOME/.local/share/ai-monk-factory/state}"/run-logs/monk-factory-en/2026* 2>/dev/null | head -1)}"
 [ -f "$LOG" ] || { echo "FATAL: no log at $LOG"; exit 1; }
 echo "RESUME from log: $LOG"
 
@@ -37,7 +37,7 @@ if [ -f "$USED" ] && grep -qF "$ID" "$USED"; then
 fi
 
 # 4. Lock to prevent concurrent resume
-LOCK="$HOME/anicca-monk-factory/state/resume-render.lock"
+LOCK="${MONK_STATE_DIR:-$HOME/.local/share/ai-monk-factory/state}/resume-render.lock"
 if [ -f "$LOCK" ]; then
   OLD=$(cat "$LOCK" 2>/dev/null || echo 0)
   if [ "$OLD" -gt 0 ] 2>/dev/null && kill -0 "$OLD" 2>/dev/null; then
@@ -59,7 +59,7 @@ fi
 # 6. Quality gate (whisper transcribe to verify words spoken)
 QWORDS=$(python3 -c "
 import json
-for line in open('$HOME/anicca-monk-factory/scripts/bank_en.jsonl'):
+for line in open('$SKILL/scripts/bank_en.jsonl'):
     d=json.loads(line)
     if d.get('id','').endswith('${ID##*-}'):
         s=d.get('script','')

@@ -1,4 +1,4 @@
-# anicca-monk-factory
+# ai-monk-factory
 
 > Daily AI monk videos on TikTok + Instagram, end-to-end automated.
 > Inspired by [@yangmun2](https://www.tiktok.com/@yangmun2) and [@shalevhvs](https://x.com/shalevhvs/status/2042242260784537736).
@@ -24,7 +24,7 @@ You set up the locked face + voice + 30-script bank **once**, then the rotation 
 | Postiz (self-host) | $0 |
 | Total | **~$30/mo** |
 
-> **Don't use HeyGen's REST API.** It costs ~$20 per video. We use the HeyGen Web UI (driven by camofox-browser) so you stay in the Creator plan's flat fee.
+> **Don't use HeyGen's REST API.** It costs ~$20 per video. We use the HeyGen Web UI (driven by [camoufox](https://github.com/daijro/camoufox) — anti-detect browser) so you stay in the Creator plan's flat fee.
 
 ## Quickstart
 
@@ -36,7 +36,7 @@ See `QUICKSTART.md` (5 minutes).
 - `brew install ffmpeg jq oathtool imagemagick`
 - `pip install openai-whisper`
 - HeyGen account + ElevenLabs voice + Postiz integration
-- `camofox-browser` running at :9377 (see [Daisuke134/camofox-browser](https://github.com/Daisuke134/camofox-browser))
+- A camoufox bridge running at `http://localhost:9377` (we drive [`daijro/camoufox`](https://github.com/daijro/camoufox) via a thin REST wrapper; you can use [`Bin-Huang/camoufox-cli`](https://github.com/Bin-Huang/camoufox-cli) or roll your own — the scripts only need POST `/tabs`, `/click`, `/upload`, `/evaluate` endpoints)
 
 ## Architecture
 

@@ -5,10 +5,10 @@
 # Usage: bash reconcile-used.sh (= run-daily.sh の step [1] 直前に呼ぶ)
 set -uo pipefail
 
-SKILL="$HOME/.openclaw/skills/anicca-monk-factory-v3"
-USED="$SKILL/04-script/used.log"
-OUT_DIR="$HOME/anicca-monk-factory/renders_v3"
-POSTED="$HOME/anicca-monk-factory/state/posted.jsonl"
+SKILL="${MONK_SKILL_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
+USED="${MONK_STATE_DIR:-$HOME/.local/share/ai-monk-factory/state}/used.log"
+OUT_DIR="${MONK_OUT_DIR:-$HOME/.local/share/ai-monk-factory/renders}"
+POSTED="${MONK_STATE_DIR:-$HOME/.local/share/ai-monk-factory/state}/posted.jsonl"
 
 [ -f "$USED" ] || { echo "no used.log — skip reconcile"; exit 0; }
 

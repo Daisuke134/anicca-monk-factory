@@ -2,7 +2,7 @@
 # Poll a HeyGen Video Agent project until the rendered mp4 is ready, then download it.
 # Usage: render-download.sh <project_url_or_id> <out.mp4>
 #
-# 2026-06-01 Dais 教え: HeyGen が完成すると Gmail (keiodaisuke@gmail.com) に
+# HeyGen が完成すると Gmail ($GOOGLE_LOGIN_EMAIL) に
 # "Your Video is Ready!" mail を送る → mail = canonical signal。
 # polling /evaluate は HeyGen UI 変更で壊れる (今日 RENDER_TIMEOUT した実例)。
 # mail wait → 開いて <video> src grab → download。
@@ -16,7 +16,8 @@ case "$PROJ" in http*) URL="$PROJ";; *) URL="https://app.heygen.com/video-agent/
 # renders (A16/A22 leftovers) → false-positive trigger before THIS project rendered.
 # Now: record script start, wait minimum 5min before first check (HeyGen never finishes
 # in <5min), then check for mails newer than start_ts.
-set -a; source "$HOME/.openclaw/.env" 2>/dev/null; set +a
+SKILL_DIR="${MONK_SKILL_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
+[ -f "$SKILL_DIR/.env" ] && set -a && source "$SKILL_DIR/.env" && set +a || true
 : "${GOG_ACCOUNT:?GOG_ACCOUNT not set in .env}"
 START_TS=$(date +%s)
 TIMEOUT_MIN="${HEYGEN_MAIL_TIMEOUT_MIN:-60}"

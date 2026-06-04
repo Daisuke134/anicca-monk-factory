@@ -4,13 +4,13 @@
 # login → rotate next script → render-submit (camofox) → render-download → burn captions →
 # gen unique caption → post TikTok (browser) → post IG (Postiz) → mark used → Slack #metrics report.
 set -uo pipefail
-SKILL="$HOME/.openclaw/skills/anicca-monk-factory-v3"; S="$SKILL/scripts"
-OUT="$HOME/anicca-monk-factory/renders_v3"; mkdir -p "$OUT"
-export GOG_KEYRING_PASSWORD="${GOG_KEYRING_PASSWORD:-shizen1234}"
+SKILL="${MONK_SKILL_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"; S="$SKILL/scripts"
+OUT="${MONK_OUT_DIR:-$HOME/.local/share/ai-monk-factory/renders}"; mkdir -p "$OUT"
+export GOG_KEYRING_PASSWORD="${GOG_KEYRING_PASSWORD:-}"
 
 # 2026-06-01 mutex: prevent concurrent monk-factory-en runs. macOS doesn't ship
 # `flock` so use PID-file based mutex with stale-pid detection.
-LOCK_DIR="$HOME/anicca-monk-factory/state"
+LOCK_DIR="${MONK_STATE_DIR:-$HOME/.local/share/ai-monk-factory/state}"
 LOCK="$LOCK_DIR/monk-factory-en.lock"
 mkdir -p "$LOCK_DIR"
 if [ -f "$LOCK" ]; then
@@ -32,7 +32,16 @@ echo $$ > "$LOCK"
 trap 'rm -f "$LOCK"' EXIT INT TERM
 
 ID=""
-source "$HOME/.openclaw/skills/_shared/run-logger.sh" "monk-factory-en"   # W1: trace-id log + span-logs + WHY + EXIT trap
+# Optional: source a run-logger.sh if present for trace-id log + span-logs support.
+# rl_fail, rl_step, rl_done are no-ops if run-logger.sh is not available.
+if [ -f "${MONK_SKILL_DIR:-$SKILL}/scripts/lib/run-logger.sh" ]; then
+  source "${MONK_SKILL_DIR:-$SKILL}/scripts/lib/run-logger.sh" "monk-factory-en"
+else
+  rl_fail() { echo "FAIL step=$1 reason=$2" >&2; exit 1; }
+  rl_step()  { echo "STEP $1"; }
+  rl_done()  { echo "RUN_LOGGER_DONE"; }
+  RL_LOG="/dev/null"
+fi
 LOG="$RL_LOG"
 fail(){ rl_fail "$1" "${ID:+($ID) }$2"; }   # delegate to run-logger (quotes WHY to #metrics + cron.failed event)
 

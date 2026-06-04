@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Ensure camofox is logged into HeyGen (autonomous, no human). Run before any HeyGen render.
 # Strategy: check /avatars; if logged out, do magic-link login (camofox sends link → gog reads it → camofox opens it).
-# Needs: camofox :9377 up, gog (GOG_KEYRING_PASSWORD), GOOGLE_LOGIN_EMAIL/keiodaisuke@gmail.com.
+# Needs: camoufox bridge :9377 up, gog (GOG_KEYRING_PASSWORD), GOOGLE_LOGIN_EMAIL set in .env.
 set -uo pipefail
 source "$(dirname "$0")/lib/camo.sh"
-EMAIL="${GOOGLE_LOGIN_EMAIL:-keiodaisuke@gmail.com}"
-GOGPW="${GOG_KEYRING_PASSWORD:-shizen1234}"
+EMAIL="${GOOGLE_LOGIN_EMAIL:?GOOGLE_LOGIN_EMAIL not set in .env}"
+GOGPW="${GOG_KEYRING_PASSWORD:-}"
 camo_up
 
 logged_in() {

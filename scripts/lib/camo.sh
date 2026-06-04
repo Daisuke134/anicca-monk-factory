@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# camofox helper lib for anicca-monk-factory. Source it.
-#   source ~/.openclaw/skills/anicca-monk-factory-v3/scripts/lib/camo.sh
-# Deterministic REST calls to the camofox daemon (:9377). LLM judgment stays in SKILL.md.
+# camoufox REST helper lib for ai-monk-factory. Source it.
+#   source <repo>/scripts/lib/camo.sh
+# Deterministic REST calls to a camoufox bridge daemon (:9377). LLM judgment stays in SKILL.md.
+# See daijro/camoufox + Bin-Huang/camoufox-cli for the bridge that exposes these endpoints.
 CF_HOST="${CF_HOST:-http://localhost:9377}"
-CF_USER="${CF_USER:-anicca}"
+CF_USER="${CF_USER:-user}"
 CF_SESSION="${CF_SESSION:-default}"
 
-camo_up() { bash ~/.openclaw/skills/camofox-browser/scripts/start.sh >/dev/null 2>&1; }
+camo_up() { echo "camo_up: start your camoufox bridge (see daijro/camoufox) before running scripts" >&2; }
 
 camo_open() { # url -> tabId
   curl -sS -X POST "$CF_HOST/tabs" -H 'Content-Type: application/json' \

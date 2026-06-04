@@ -6,8 +6,8 @@
 set -euo pipefail
 IN="$1"; OUT="$2"
 [ -f "$IN" ] || { echo "FATAL: input not found: $IN"; exit 1; }
-SKILL="$HOME/.openclaw/skills/anicca-monk-factory-v3"
-CAPDIR="$HOME/anicca-monk-factory/captions"; mkdir -p "$CAPDIR"
+SKILL="${MONK_SKILL_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
+CAPDIR="${MONK_OUT_DIR:-$HOME/.local/share/ai-monk-factory/renders}/captions"; mkdir -p "$CAPDIR"
 BASE="$(basename "$IN" .mp4)"
 FONTS="$HOME/Library/Fonts"   # has TikTokSansDisplayBlack.ttf
 
@@ -25,7 +25,7 @@ ffmpeg -y -v error -i "$IN" -vf "subtitles=$CAPDIR/$BASE.ass:fontsdir=$FONTS" -c
 
 # VERIFY (#8): sample frames at fixed times vs whisper words → confirm sync, and confirm captions visible
 echo "VERIFY: sampling sync frames"
-SYNC="$HOME/anicca-monk-factory/cap_sync_$BASE"; rm -rf "$SYNC"; mkdir -p "$SYNC"
+SYNC="${MONK_OUT_DIR:-$HOME/.local/share/ai-monk-factory/renders}/cap_sync_$BASE"; rm -rf "$SYNC"; mkdir -p "$SYNC"
 for t in 10 30 50; do ffmpeg -v error -ss $t -i "$OUT" -frames:v 1 -vf "scale=300:-1" "$SYNC/t${t}.jpg" 2>/dev/null || true; done
 python3 - "$CAPDIR/$BASE.json" <<'PY'
 import json,sys

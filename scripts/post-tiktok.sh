@@ -39,7 +39,7 @@ for up in 1 2 3; do
   [ "$EDITOR_OK" = "1" ] && { echo "  editor ready (upload attempt $up)"; break; }
   echo "  upload attempt $up did not produce the editor — re-uploading"
 done
-[ "$EDITOR_OK" = "1" ] || { echo "FATAL: editor never appeared after 3 uploads"; camo_shot "$TAB" ~/anicca-monk-factory/tt_upload_fail.png; exit 4; }
+[ "$EDITOR_OK" = "1" ] || { echo "FATAL: editor never appeared after 3 uploads"; camo_shot "$TAB" "${MONK_OUT_DIR:-$HOME/.local/share/ai-monk-factory/renders}/tt_upload_fail.png"; exit 4; }
 
 echo "[3/6] set caption — REAL keyboard typing via STABLE selector. CLEAR = Meta+a (macOS Cmd+A; Control+a does NOT select-all on Mac — that was the filename-stuck bug 2026-05-23)"
 # focus + clear (real mouse + real keys) then type. Retry up to 3x until the field actually holds our caption.
@@ -73,11 +73,11 @@ PROBE_HEAD="$(printf '%s' "$CAPTION" | cut -c1-20)"
 PROBE_TAG="$(printf '%s' "$CAPTION" | grep -oE '#[a-z0-9]+' | tail -1)"
 FNAME="$(basename "$VIDEO" .mp4)"
 if printf '%s' "$FIELD" | grep -qiF "$FNAME"; then
-  echo "CAPTION_HAS_FILENAME — '$FNAME' still in field. ABORTING (clear failed)."; camo_shot "$TAB" ~/anicca-monk-factory/tt_caption_fail.png; exit 3
+  echo "CAPTION_HAS_FILENAME — '$FNAME' still in field. ABORTING (clear failed)."; camo_shot "$TAB" "${MONK_OUT_DIR:-$HOME/.local/share/ai-monk-factory/renders}/tt_caption_fail.png"; exit 3
 elif printf '%s' "$FIELD" | grep -qiF "$PROBE_HEAD" && printf '%s' "$FIELD" | grep -qiF "$PROBE_TAG"; then
   echo "CAPTION_PREPOST_OK"
 else
-  echo "CAPTION_NOT_SET — field missing our caption head/tag. ABORTING before posting slop."; camo_shot "$TAB" ~/anicca-monk-factory/tt_caption_fail.png; exit 3
+  echo "CAPTION_NOT_SET — field missing our caption head/tag. ABORTING before posting slop."; camo_shot "$TAB" "${MONK_OUT_DIR:-$HOME/.local/share/ai-monk-factory/renders}/tt_caption_fail.png"; exit 3
 fi
 
 echo "[5/6] click Post via JS (caption is in React state from real typing)"
@@ -100,7 +100,7 @@ echo "post URL: $URL_AFTER"
 case "$URL_AFTER" in
   *"/content"*) echo "POST_SUBMITTED_OK" ;;
   *) echo "WARN: still on $URL_AFTER — Post may not have submitted"
-     camo_shot "$TAB" ~/anicca-monk-factory/tt_post_button_fail.png
+     camo_shot "$TAB" "${MONK_OUT_DIR:-$HOME/.local/share/ai-monk-factory/renders}/tt_post_button_fail.png"
      # Snapshot visible buttons + dialog text for diagnosis
      SNAP=$(camo_eval "$TAB" '(()=>{const btns=[...document.querySelectorAll("button,[role=button]")].filter(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<window.innerHeight}).map(b=>(b.innerText||"").trim().substring(0,40)).filter(t=>t).slice(0,15);const dlg=[...document.querySelectorAll("[role=dialog],[role=alertdialog]")].map(d=>(d.innerText||"").substring(0,200));return JSON.stringify({buttons:btns,dialogs:dlg})})()' | jq -r '.result // ""')
      echo "  visible state: $SNAP"

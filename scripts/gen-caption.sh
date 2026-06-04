@@ -3,8 +3,8 @@
 # Each of the 30 bank scripts yields its own caption (rotation cycles 30 → 30 distinct captions before repeat).
 # Usage: gen-caption.sh <ID> <out_tiktok.txt> <out_ig.txt>
 set -euo pipefail
-SKILL="$HOME/.openclaw/skills/anicca-monk-factory-v3"
-BANK="$SKILL/04-script/bank_en.jsonl"
+SKILL="${MONK_SKILL_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
+BANK="${BANK:-$SKILL/scripts/bank_en.jsonl}"
 ID="$1"; OUT_TT="$2"; OUT_IG="$3"
 python3 - "$BANK" "$ID" "$OUT_TT" "$OUT_IG" <<'PY'
 import json,sys,re,hashlib
