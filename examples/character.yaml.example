@@ -1,0 +1,30 @@
+# character.yaml — define your monk character once, never change it
+# 1 character = 1 face + 1 voice + 1 script formula
+# Replace all <YOUR_*> placeholders with your own values.
+
+name: "Your Monk Name"
+biography: |
+  A 2-3 line bio that describes who your monk is, where they're from,
+  why they speak about suffering and the body-mind connection.
+  Example: "Master Tao Hua, fifty years a monk in the mountains of Zhejiang.
+  I have seen ten thousand winters and learned the silence of the pines."
+
+voice:
+  elevenlabs_voice_id_en: "<YOUR_ELEVENLABS_VOICE_ID_EN>"
+  elevenlabs_voice_id_jp: "<YOUR_ELEVENLABS_VOICE_ID_JP>"   # optional
+  settings:
+    stability: 0.45
+    style: 0.30
+    speed: 0.90
+
+face:
+  locked_face_jpeg: "/path/to/your/locked-face.jpeg"   # absolute path
+
+heygen:
+  avatar_group_alt: "<YOUR_HEYGEN_AVATAR_GROUP_NAME>"
+  avatar_look_name: "<YOUR_AVATAR_LOOK_NAME>"   # e.g. "Wise Elder of Tranquility"
+  avatar_mp4: "/path/to/your/avatar-talking.mp4"   # 9:16, ~90s
+
+script_bank:
+  path: "./examples/scripts/bank_en.example.jsonl"  # replace with your own bank
+  formula_path: "./examples/scripts/formulas.md"

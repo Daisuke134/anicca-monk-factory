@@ -1,0 +1,11 @@
+.env
+state/
+renders/
+captions/
+*.mp4
+*.mp3
+*.log
+.DS_Store
+character.yaml
+bank.jsonl
+__pycache__/
